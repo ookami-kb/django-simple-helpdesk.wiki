@@ -1,4 +1,4 @@
-Entry point to API is /helpdes/api/
+Entry point to API is /helpdesk/api/
 
 ## /states.json
 
