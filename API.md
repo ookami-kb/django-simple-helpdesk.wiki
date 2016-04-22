@@ -49,7 +49,7 @@ Lists all tickets. Filters can be applied.
 
 Permission required: `helpdesk.view_tickets`
 
-If current user has permission `helpdesk.view_all_tickets` he can filter tickets by assignee. Otherwise only tickets belonging to current user are shown.
+If current user has permission `helpdesk.view_all_tickets` he can filter tickets by assignee. Otherwise only tickets assigned to current user are shown.
 
 Methods: GET
 
@@ -90,7 +90,7 @@ Filters tickets by state machine name.
 
 #### ?assignee=[me|_user_id_]
 
-Filter tickets by assignee. `helpdesk.view_all_tickets` permission is required, otherwise only tickets belonging to current user will be shown and this filter doesn't matter.
+Filter tickets by assignee. `helpdesk.view_all_tickets` permission is required, otherwise only tickets assigned to current user will be shown and this filter doesn't matter.
 
 ### ?search=[...]
 
@@ -98,7 +98,7 @@ Filter tickets that contain current phrase. Searches in title and body. If user 
 
 ## /tickets/:id.json
 
-Shows information for ticket with id :id. If user has permission `helpdesk.view_all_tickets` he can view any ticket. Otherwise he can view only tickets belonging to himself or 404 error will be thrown.
+Shows information for ticket with id :id. If user has permission `helpdesk.view_all_tickets` he can view any ticket. Otherwise he can view only tickets assigned to himself or 404 error will be thrown.
 
 Methods: GET
 
@@ -123,18 +123,18 @@ Methods: GET
     },
     "body": "Test ticket",
     "comments": [
-      {
-        "id": 1,
-        "created": "2016-04-22T17:28:19.164736Z",
-        "body": "Test comment",
-        "author": {
+        {
             "id": 1,
-            "first_name": "Test",
-            "last_name": "Assignee"
-        },
-        "internal": false,
-        "notified": true
-      }
+            "created": "2016-04-22T17:28:19.164736Z",
+            "body": "Test comment",
+            "author": {
+                "id": 1,
+                "first_name": "Test",
+                "last_name": "Assignee"
+            },
+            "internal": false,
+            "notified": true
+        }
     ]
 }
 ```
